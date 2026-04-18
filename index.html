@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PLANR — Bold Productivity Dashboard</title>
+  <meta name="description" content="PLANR is a bold, modern planner and calendar dashboard to organize your tasks, events, and schedule with ease." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div class="app-shell">
+
+    <!-- ====== LEFT SIDEBAR ====== -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-icon">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+            <rect width="22" height="22" rx="6" fill="#1A1A1A"/>
+            <path d="M5 11H17M11 5V17" stroke="#F5C518" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <span class="logo-text">PLANR</span>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Main navigation">
+        <ul>
+          <li>
+            <a href="#" class="nav-item" data-page="home" id="nav-home">
+              <span class="nav-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+              </span>
+              <span class="nav-label">Home</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-item active" data-page="calendar" id="nav-calendar">
+              <span class="nav-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              </span>
+              <span class="nav-label">Calendar</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-item" data-page="tasks" id="nav-tasks">
+              <span class="nav-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              </span>
+              <span class="nav-label">Tasks</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-item" data-page="preferences" id="nav-preferences">
+              <span class="nav-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              </span>
+              <span class="nav-label">Preferences</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="#" class="nav-item logout-item" id="nav-logout">
+          <span class="nav-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          </span>
+          <span class="nav-label">Log out</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- ====== MAIN AREA ====== -->
+    <main class="main-area">
+
+      <!-- TOP BAR -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div class="topbar-search">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="searchInput" placeholder="Search events, tasks..." aria-label="Search" />
+          </div>
+        </div>
+        <div class="topbar-right">
+
+          <!-- Notification button + dropdown -->
+          <div class="topbar-dropdown-wrap" id="notifWrap">
+            <button class="topbar-icon-btn" id="notifBtn" aria-label="Notifications" aria-expanded="false">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              <span class="notif-badge" id="notifBadge">3</span>
+            </button>
+            <div class="topbar-dropdown notif-dropdown" id="notifDropdown">
+              <div class="dropdown-header">
+                <span class="dropdown-title">Notifications</span>
+                <button class="dropdown-clear" id="clearNotifs">Clear all</button>
+              </div>
+              <div class="notif-list" id="notifList"></div>
+            </div>
+          </div>
+
+          <!-- Profile button + dropdown -->
+          <div class="topbar-dropdown-wrap" id="profileWrap">
+            <div class="user-avatar" id="userAvatar" role="button" tabindex="0" aria-label="User profile" aria-expanded="false">
+              <span id="avatarInitials">DV</span>
+            </div>
+            <div class="topbar-dropdown profile-dropdown" id="profileDropdown">
+              <div class="profile-drop-header">
+                <div class="profile-drop-avatar" id="profileDropAvatar">DV</div>
+                <div>
+                  <div class="profile-drop-name" id="profileDropName">Devanshi Vadiya</div>
+                  <div class="profile-drop-email" id="profileDropEmail">devanshi@example.com</div>
+                </div>
+              </div>
+              <div class="dropdown-divider"></div>
+              <button class="profile-drop-item" id="pdGoPrefs">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                Preferences
+              </button>
+              <button class="profile-drop-item" id="pdAddEvent">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                Add Event
+              </button>
+              <div class="dropdown-divider"></div>
+              <button class="profile-drop-item danger" id="pdLogout">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                Log out
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </header>
+
+      <!-- ==================== PAGE: HOME ==================== -->
+      <div class="page-view" id="page-home">
+        <div class="home-scroll">
+          <div class="home-hero">
+            <div class="home-hero-text">
+              <div class="home-greeting" id="homeGreeting">Good morning,</div>
+              <h1 class="home-username" id="homeUsername">Devanshi 👋</h1>
+              <p class="home-subtext">Here's your productivity overview for today.</p>
+            </div>
+            <button class="add-event-btn home-add-btn" id="homeAddBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Add Event
+            </button>
+          </div>
+
+          <!-- Stats row -->
+          <div class="stats-row" id="statsRow"></div>
+
+          <!-- Two-column grid -->
+          <div class="home-grid">
+            <!-- Today's events -->
+            <div class="home-card">
+              <div class="home-card-header">
+                <h2 class="home-card-title">Today's Events</h2>
+                <span class="home-card-badge" id="todayEventCount">0</span>
+              </div>
+              <div class="home-card-body" id="todayEventsList"></div>
+            </div>
+
+            <!-- This week overview -->
+            <div class="home-card">
+              <div class="home-card-header">
+                <h2 class="home-card-title">This Week</h2>
+                <a href="#" class="home-card-link" data-page="calendar">View calendar →</a>
+              </div>
+              <div class="home-card-body" id="weekEventsList"></div>
+            </div>
+
+            <!-- Category breakdown -->
+            <div class="home-card">
+              <div class="home-card-header">
+                <h2 class="home-card-title">By Category</h2>
+              </div>
+              <div class="home-card-body" id="categoryBreakdown"></div>
+            </div>
+
+            <!-- Quick actions -->
+            <div class="home-card">
+              <div class="home-card-header">
+                <h2 class="home-card-title">Quick Actions</h2>
+              </div>
+              <div class="home-card-body">
+                <div class="quick-actions-grid">
+                  <button class="quick-action-btn" id="qa-addEvent">
+                    <span class="qa-icon" style="background:rgba(245,197,24,.15)">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E8B84B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    </span>
+                    <span>Add Event</span>
+                  </button>
+                  <button class="quick-action-btn" id="qa-calendar">
+                    <span class="qa-icon" style="background:rgba(168,213,181,.2)">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#82C49A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                    </span>
+                    <span>Open Calendar</span>
+                  </button>
+                  <button class="quick-action-btn" id="qa-tasks">
+                    <span class="qa-icon" style="background:rgba(168,216,234,.2)">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7DC3DB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                    </span>
+                    <span>View Tasks</span>
+                  </button>
+                  <button class="quick-action-btn" id="qa-clearDone">
+                    <span class="qa-icon" style="background:rgba(244,165,138,.15)">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F2896A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+                    </span>
+                    <span>Clear Completed</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== PAGE: CALENDAR ==================== -->
+      <div class="page-view active" id="page-calendar">
+        <div class="content-grid">
+
+          <section class="calendar-section" aria-label="Calendar">
+            <div class="calendar-topbar">
+              <div class="calendar-title-group">
+                <h1 class="calendar-month-title" id="calendarMonthTitle">April 2026</h1>
+                <div class="calendar-nav-arrows">
+                  <button class="arrow-btn" id="prevMonthBtn" aria-label="Previous">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                  </button>
+                  <button class="arrow-btn" id="nextMonthBtn" aria-label="Next">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                  </button>
+                </div>
+              </div>
+              <div class="calendar-controls">
+                <div class="view-toggle" role="group" aria-label="Calendar view">
+                  <button class="view-btn active" data-view="month" id="viewMonth">Month</button>
+                  <button class="view-btn" data-view="week" id="viewWeek">Week</button>
+                  <button class="view-btn" data-view="day" id="viewDay">Day</button>
+                </div>
+                <button class="add-event-btn" id="addEventBtn">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                  Add Event
+                </button>
+              </div>
+            </div>
+
+            <div class="calendar-container">
+              <div class="calendar-month-view" id="calendarMonthView">
+                <div class="calendar-day-headers">
+                  <div class="day-header">Sun</div><div class="day-header">Mon</div><div class="day-header">Tue</div>
+                  <div class="day-header">Wed</div><div class="day-header">Thu</div><div class="day-header">Fri</div>
+                  <div class="day-header">Sat</div>
+                </div>
+                <div class="calendar-grid" id="calendarGrid"></div>
+              </div>
+              <div class="calendar-week-view hidden" id="calendarWeekView">
+                <div class="week-view-inner" id="weekViewInner"></div>
+              </div>
+              <div class="calendar-day-view hidden" id="calendarDayView">
+                <div class="day-view-inner" id="dayViewInner"></div>
+              </div>
+            </div>
+          </section>
+
+          <aside class="right-panel" id="rightPanel">
+            <div class="right-panel-header">
+              <h2 class="panel-title">Upcoming</h2>
+              <button class="panel-close-btn" id="panelCloseBtn" aria-label="Close panel">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              </button>
+            </div>
+            <div class="today-summary">
+              <div class="today-label">TODAY</div>
+              <div class="today-date" id="todayDateLabel"></div>
+              <div class="today-stats" id="todayStats"></div>
+            </div>
+            <div class="upcoming-list" id="upcomingList"></div>
+            <div class="mini-calendar">
+              <div class="mini-cal-header"><span id="miniCalTitle"></span></div>
+              <div class="mini-cal-days"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div>
+              <div class="mini-cal-grid" id="miniCalGrid"></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- ==================== PAGE: TASKS ==================== -->
+      <div class="page-view" id="page-tasks">
+        <div class="tasks-scroll">
+          <div class="tasks-header">
+            <div>
+              <h1 class="page-title">Tasks</h1>
+              <p class="page-subtitle" id="tasksSubtitle">All your events organised by status</p>
+            </div>
+            <div class="tasks-header-actions">
+              <div class="tasks-filter-group" id="tasksFilterGroup">
+                <button class="filter-pill active" data-filter="all">All</button>
+                <button class="filter-pill" data-filter="Work">Work</button>
+                <button class="filter-pill" data-filter="Personal">Personal</button>
+                <button class="filter-pill" data-filter="Meeting">Meeting</button>
+                <button class="filter-pill" data-filter="Urgent">Urgent</button>
+              </div>
+              <button class="add-event-btn" id="tasksAddBtn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                Add Task
+              </button>
+            </div>
+          </div>
+
+          <!-- Kanban columns -->
+          <div class="kanban-board">
+            <div class="kanban-col" id="kanban-upcoming">
+              <div class="kanban-col-header">
+                <span class="kanban-col-dot" style="background:#F5C518"></span>
+                <span class="kanban-col-title">Upcoming</span>
+                <span class="kanban-col-count" id="count-upcoming">0</span>
+              </div>
+              <div class="kanban-cards" id="cards-upcoming"></div>
+            </div>
+            <div class="kanban-col" id="kanban-today">
+              <div class="kanban-col-header">
+                <span class="kanban-col-dot" style="background:#A8D5B5"></span>
+                <span class="kanban-col-title">Today</span>
+                <span class="kanban-col-count" id="count-today">0</span>
+              </div>
+              <div class="kanban-cards" id="cards-today"></div>
+            </div>
+            <div class="kanban-col" id="kanban-overdue">
+              <div class="kanban-col-header">
+                <span class="kanban-col-dot" style="background:#F4A58A"></span>
+                <span class="kanban-col-title">Past / Done</span>
+                <span class="kanban-col-count" id="count-overdue">0</span>
+              </div>
+              <div class="kanban-cards" id="cards-overdue"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== PAGE: PREFERENCES ==================== -->
+      <div class="page-view" id="page-preferences">
+        <div class="prefs-scroll">
+          <div class="prefs-header">
+            <h1 class="page-title">Preferences</h1>
+            <p class="page-subtitle">Customise your PLANR experience</p>
+          </div>
+
+          <div class="prefs-grid">
+
+            <!-- Profile card -->
+            <div class="pref-card">
+              <div class="pref-card-label">Profile</div>
+              <div class="pref-avatar-row">
+                <div class="pref-avatar" id="prefAvatar">DV</div>
+                <div>
+                  <div class="form-group">
+                    <label class="form-label" for="prefName">Display Name</label>
+                    <input type="text" id="prefName" class="form-input" value="Devanshi Vadiya" placeholder="Your name" />
+                  </div>
+                </div>
+              </div>
+              <div class="form-group" style="margin-top:12px">
+                <label class="form-label" for="prefEmail">Email</label>
+                <input type="email" id="prefEmail" class="form-input" value="devanshi@example.com" placeholder="Email address" />
+              </div>
+              <button class="btn-primary pref-save-btn" id="saveProfile">Save Profile</button>
+            </div>
+
+            <!-- Appearance -->
+            <div class="pref-card">
+              <div class="pref-card-label">Appearance</div>
+              <div class="form-group">
+                <label class="form-label">Sidebar Accent</label>
+                <div class="accent-swatches" id="accentSwatches">
+                  <button class="accent-swatch active" data-color="#A8D5B5" style="background:#A8D5B5" title="Mint (default)"></button>
+                  <button class="accent-swatch" data-color="#A8D8EA" style="background:#A8D8EA" title="Sky blue"></button>
+                  <button class="accent-swatch" data-color="#F4A58A" style="background:#F4A58A" title="Coral"></button>
+                  <button class="accent-swatch" data-color="#C9B8E8" style="background:#C9B8E8" title="Lavender"></button>
+                  <button class="accent-swatch" data-color="#FFD580" style="background:#FFD580" title="Warm yellow"></button>
+                </div>
+              </div>
+              <div class="form-group" style="margin-top:12px">
+                <label class="form-label">Calendar Start Day</label>
+                <select id="prefStartDay" class="form-input form-select">
+                  <option value="0">Sunday</option>
+                  <option value="1">Monday</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Notifications -->
+            <div class="pref-card">
+              <div class="pref-card-label">Notifications</div>
+              <div class="pref-toggle-row">
+                <div>
+                  <div class="pref-toggle-title">Event Reminders</div>
+                  <div class="pref-toggle-sub">Get toasts for upcoming events</div>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox" id="toggleReminders" checked />
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+              <div class="pref-toggle-row">
+                <div>
+                  <div class="pref-toggle-title">Weekly Digest</div>
+                  <div class="pref-toggle-sub">Summary of upcoming week</div>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox" id="toggleDigest" />
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+              <div class="pref-toggle-row">
+                <div>
+                  <div class="pref-toggle-title">Overdue Alerts</div>
+                  <div class="pref-toggle-sub">Alert when events are past due</div>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox" id="toggleOverdue" checked />
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Data management -->
+            <div class="pref-card">
+              <div class="pref-card-label">Data</div>
+              <div class="pref-data-actions">
+                <button class="pref-action-btn" id="exportDataBtn">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  Export Events (JSON)
+                </button>
+                <button class="pref-action-btn danger" id="clearDataBtn">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+                  Clear All Events
+                </button>
+              </div>
+              <div class="pref-data-info" id="prefDataInfo"></div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ====== ADD EVENT MODAL ====== -->
+  <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modalTitle">Add New Event</h2>
+        <button class="modal-close" id="modalCloseBtn" aria-label="Close modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="eventTitle" class="form-label">Event Title</label>
+          <input type="text" id="eventTitle" class="form-input" placeholder="E.g. Team standup, Design review..." autocomplete="off" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="eventDate" class="form-label">Date</label>
+            <input type="date" id="eventDate" class="form-input" />
+          </div>
+          <div class="form-group" id="timeFieldGroup">
+            <div class="time-label-row">
+              <label for="eventTime" class="form-label">Time</label>
+              <label class="allday-toggle" for="allDayCheck">
+                <input type="checkbox" id="allDayCheck" />
+                <span class="allday-slider"></span>
+                <span class="allday-label">All day</span>
+              </label>
+            </div>
+            <input type="time" id="eventTime" class="form-input" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="eventDesc" class="form-label">Description</label>
+          <textarea id="eventDesc" class="form-input form-textarea" placeholder="Short description or notes..."></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Category &amp; Color</label>
+          <div class="color-picker" id="colorPicker" role="radiogroup" aria-label="Event color">
+            <button class="color-chip active" data-color="#F5C518" data-category="Work" style="background:#F5C518" title="Work"></button>
+            <button class="color-chip" data-color="#A8D5B5" data-category="Personal" style="background:#A8D5B5" title="Personal"></button>
+            <button class="color-chip" data-color="#F4A58A" data-category="Urgent" style="background:#F4A58A" title="Urgent"></button>
+            <button class="color-chip" data-color="#A8D8EA" data-category="Low priority" style="background:#A8D8EA" title="Low priority"></button>
+            <button class="color-chip" data-color="#C9B8E8" data-category="Meeting" style="background:#C9B8E8" title="Meeting"></button>
+            <button class="color-chip" data-color="#FFB347" data-category="Reminder" style="background:#FFB347" title="Reminder"></button>
+          </div>
+          <div class="selected-category" id="selectedCategory">Work</div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" id="modalCancelBtn">Cancel</button>
+        <button class="btn-primary" id="modalSaveBtn">Save Event</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== EVENT DETAIL MODAL ====== -->
+  <div class="modal-overlay" id="eventDetailOverlay" role="dialog" aria-modal="true" aria-labelledby="eventDetailTitle">
+    <div class="modal modal-detail">
+      <div class="modal-header">
+        <h2 class="modal-title" id="eventDetailTitle">Event Details</h2>
+        <button class="modal-close" id="detailCloseBtn" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="eventDetailBody"></div>
+      <div class="modal-footer">
+        <button class="btn-danger" id="eventDeleteBtn">Delete</button>
+        <button class="btn-secondary" id="detailDoneBtn">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOGOUT CONFIRM -->
+  <div class="modal-overlay" id="logoutOverlay" role="dialog" aria-modal="true">
+    <div class="modal" style="max-width:360px">
+      <div class="modal-header">
+        <h2 class="modal-title">Log out?</h2>
+        <button class="modal-close" id="logoutCloseBtn" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size:.9rem;color:var(--text-muted);line-height:1.6">Your events are saved locally. You won't lose any data by logging out.</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" id="logoutCancelBtn">Stay</button>
+        <button class="btn-danger" id="logoutConfirmBtn">Log out</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- Dropdown backdrop -->
+  <div class="dropdown-backdrop" id="dropdownBackdrop"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
